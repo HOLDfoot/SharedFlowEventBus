@@ -22,6 +22,9 @@ class MainActivity : AppCompatActivity() {
         val binding =
             DataBindingUtil.setContentView<ActivityDataBinding>(this, R.layout.activity_data)
         binding.lifecycleOwner = this
-        binding.user = User("zhangSan", 21)
+        val user = User()
+        user.age.set(10)
+        user.name.set("zhangSan")
+        binding.user = user
     }
 }
