@@ -16,7 +16,11 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
-
+    buildFeatures {
+        dataBinding = true // 启用 DataBinding
+        // 或
+        viewBinding = true // 启用 ViewBinding
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
