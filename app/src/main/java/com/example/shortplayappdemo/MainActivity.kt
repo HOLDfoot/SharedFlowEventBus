@@ -14,11 +14,12 @@ import com.example.shortplayappdemo.model.User
 import com.google.gson.Gson
 
 class MainActivity : AppCompatActivity() {
-    private val TAG = MainActivity::class.java.simpleName
+    private val TAG = MainActivity::class.java.simpleName + "/zyl"
     private val gson = Gson()
+    private lateinit var binding: ActivityDataBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val binding =
+        binding =
             DataBindingUtil.setContentView<ActivityDataBinding>(this, R.layout.activity_data)
         binding.lifecycleOwner = this
         val user = User()
@@ -34,6 +35,7 @@ class MainActivity : AppCompatActivity() {
     override fun onStart() {
         super.onStart()
         startTimes++
+        binding.user?.age?.set(startTimes)
         Log.e(TAG, "onStart startTimes: $startTimes")
     }
 
