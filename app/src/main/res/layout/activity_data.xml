@@ -6,6 +6,14 @@
         <variable
             name="user"
             type="com.example.shortplayappdemo.model.User" />
+
+        <variable
+            name="viewModel"
+            type="com.example.shortplayappdemo.viewmodel.MainViewModel" />
+
+        <variable
+            name="activity"
+            type="com.example.shortplayappdemo.MainActivity" />
     </data>
 
     <!-- 以下是原本的布局根元素 -->
@@ -29,5 +37,27 @@
             android:layout_height="wrap_content"
             android:text="@={user.name}" /> <!-- 注意 @= 语法 -->
 
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> viewModel.getAddResult(1, 2)}"
+            android:text="获取1+2" />
+
+        <Button
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:onClick="@{() -> activity.setStartTimesAdd10()}"
+            android:text="setStartTimesAdd10" />
+
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{String.valueOf(user.resultValue)}" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{`onStart执行的次数` + String.valueOf(user.startTimes)}" />
     </LinearLayout>
 </layout>

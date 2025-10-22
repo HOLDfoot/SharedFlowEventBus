@@ -13,8 +13,8 @@
         android:theme="@style/Theme.ShortPlayAppDemo">
         <activity
             android:name=".MainActivity"
-            android:configChanges="orientation|screenSize"
             android:exported="true">
+<!--            android:configChanges="orientation|screenSize"-->
             <!--            |keyboardHidden-->
 
             <intent-filter>
