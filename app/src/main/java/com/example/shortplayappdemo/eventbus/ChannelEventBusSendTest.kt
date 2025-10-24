@@ -67,10 +67,11 @@ class ChannelEventBusActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        Log.e(TAG, "onCreate")
 
         lifecycleScope.launch {
             MultiChannelEventBus.getChannel<Event.UserUpdatedEvent>(EventChannels.USER_EVENTS)
-                .flowWithLifecycle(lifecycle, Lifecycle.State.CREATED)
+                .flowWithLifecycle(lifecycle, Lifecycle.State.STARTED)
                 .collect { event ->
 //                    refreshUserData()
                     Log.e(TAG, "refreshUserData()")
