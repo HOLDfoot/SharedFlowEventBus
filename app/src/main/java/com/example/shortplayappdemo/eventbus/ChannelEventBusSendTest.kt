@@ -45,6 +45,20 @@ object UserManager {
     }
 }
 
+object GlobalEventManager {
+    private val TAG = this::class.java.simpleName + "/zyl"
+    fun starGlobalUserEvent() {
+        MainScope().launch {
+            MultiChannelEventBus.getChannel<Event.UserUpdatedEvent>(EventChannels.USER_EVENTS)
+//                .flowWithLifecycle(lifecycle, Lifecycle.State.CREATED)
+                .collect { event ->
+//                    refreshUserData()
+                    Log.e(TAG, "refreshUserData()")
+                }
+        }
+    }
+}
+
 // 从特定频道接收
 class ChannelEventBusActivity : AppCompatActivity() {
 
