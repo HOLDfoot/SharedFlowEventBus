@@ -14,8 +14,13 @@
         <activity
             android:name=".MainActivity"
             android:exported="true">
-<!--            android:configChanges="orientation|screenSize"-->
+            <!--            android:configChanges="orientation|screenSize"-->
             <!--            |keyboardHidden-->
+
+        </activity>
+        <activity
+            android:name=".eventbus.ChannelEventBusActivity"
+            android:exported="true">
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

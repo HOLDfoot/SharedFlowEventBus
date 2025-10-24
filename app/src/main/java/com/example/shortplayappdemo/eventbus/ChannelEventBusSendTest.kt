@@ -1,11 +1,20 @@
 package com.example.shortplayappdemo.eventbus
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.lifecycleScope
+import com.example.shortplayappdemo.MainActivity
+import com.example.shortplayappdemo.R
 import com.example.shortplayappdemo.eventbus.eventmodel.Event
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
@@ -20,9 +29,16 @@ import kotlinx.coroutines.launch
  */
 
 // 发送到特定频道
-class UserManager {
+object UserManager {
     suspend fun notifyUserUpdate() {
         MultiChannelEventBus.send(
+            EventChannels.USER_EVENTS,
+            Event.UserUpdatedEvent
+        )
+    }
+
+    fun tryNotifyUserUpdate() {
+        MultiChannelEventBus.trySend(
             EventChannels.USER_EVENTS,
             Event.UserUpdatedEvent
         )
@@ -30,16 +46,31 @@ class UserManager {
 }
 
 // 从特定频道接收
-class ProfileFragment : Fragment() {
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
+class ChannelEventBusActivity : AppCompatActivity() {
+
+    private val TAG = this::class.java.simpleName + "/zyl"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
 
         lifecycleScope.launch {
             MultiChannelEventBus.getChannel<Event.UserUpdatedEvent>(EventChannels.USER_EVENTS)
-                .flowWithLifecycle(viewLifecycleOwner.lifecycle)
+                .flowWithLifecycle(lifecycle, Lifecycle.State.CREATED)
                 .collect { event ->
 //                    refreshUserData()
+                    Log.e(TAG, "refreshUserData()")
+                    val context = this@ChannelEventBusActivity
+                    Toast.makeText(context, "Event.UserUpdatedEvent", Toast.LENGTH_LONG).show()
                 }
         }
+        MainScope().launch(Dispatchers.IO) {
+            val seconds = 5
+            Log.e(TAG, "Dispatchers.IO before ${seconds}s")
+            delay(seconds * 1000.toLong())
+            Log.e(TAG, "Dispatchers.IO after ${seconds}s")
+            UserManager.notifyUserUpdate()
+        }
     }
+
 }
